@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>jQuery Practice</title>
+
+
+<style>
+
+.container{
+
+  width: 500px;
+  background-color: blue;
+  margin: auto;
+  padding: 10px 10px;
+  align-content: space-around;
+   position: relative;
+  
+}
+
+.projectBox {
+  width: 300px;
+  height: 300px;
+  background: #ddd;
+  display: flex;
+  flex-wrap: wrap;          
+  align-content: space-evenly;
+  overflow: hidden; 
+  margin:auto;
+  position: relative;
+  margin-top: 0;   
+  margin-bottom: 40px;
+}
+
+.projectBox img {
+    width: 100%;
+    height: 100%;
+    display: none; 
+    position: relative; 
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.add { background: green; }
+.toggle { border: 5px solid red; }
+
+.box {
+  width: 50px;
+  height: 50px;
+  background: orange;
+  margin: 10px;
+}
+
+.btn{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  
+ 
+}
+button {
+  padding: 5px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #667eea;
+  color: #fff;
+  transition: 0.3s;
+  }
+
+button:hover {
+  background: whitesmoke;
+  color: blue;
+  transform: scale(1.05);
+  }
+
+.img{ 
+  width: 100%;
+  height: 100%;
+}
+
+h2{
+  text-align: center;
+  border-radius: 10px;
+  padding: auto;
+  color: #fff;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  background-color: #667eea;;
+}
+
+.notification {  
+  position: absolute;   
+  bottom: 20%;         
+  right: 10px;          
+  background: white;
+  color: rgba(255,0,0,0.9);
+  padding: 5px 5px;
+  border-radius: 8px;       
+  z-index: 10;
+  display: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+.contact-box {
+    position: relative;
+    max-width: 420px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.contact-box input,
+.contact-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.contact-box textarea {
+    height: 120px;
+    resize: none;
+}
+
+.contact-box button {
+    width: 100%;
+    padding: 12px;
+    background: #0b0b3b;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-box button:hover {
+    background: #1a1a6e;
+}
+
+#p1-tag {
+  font-size: 10px ;
+  position: absolute;   
+  top: 10%;         
+  right:5px;          
+  background: rgba(255,0,0,0.9);
+  color: white;
+  padding: 5px 5px;
+  border-radius: 8px;       
+  z-index: 1;
+  display: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-align: center;
+}
+#p2-tag {
+  font-size: 10px ;
+  position: absolute;   
+  top: 25%;         
+  right: 10px;          
+  background: rgba(255,0,0,0.9);
+  color: white;
+  padding: 5px 5px;
+  border-radius: 8px;       
+  z-index: 1;
+  display: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-align: center;
+}
+#p3-tag {
+  font-size: 10px ;
+  position: absolute;   
+  top: 45%;         
+  right: 10px;          
+  background: rgba(255,0,0,0.9);
+  color: white;
+  padding: 5px 5px;
+  border-radius: 8px;       
+  z-index: 1;
+  display: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.mainbox{
+  background-color: #667eea;
+  display: flex;
+  height: auto;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+    .mainbox {
+        flex-direction: column; /* stacked */
+        align-items: center;
+    }
+    
+    .container, .contact-box {
+        width: 90%;
+        min-width: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="mainbox">
+   
+  <div class="container"><h2>Welcome to My jQuery Project</h2>
+<div class="projectBox">
+    <img id="myImage" src="Hi-images.png" alt="">
+</div>
+
+<div class="notification"></div>
+
+<div class="btn ">
+    <button id="add">Add Class</button>
+    <button id="remove">Remove Class</button>
+    <button id="toggle">Toggle Class</button>
+    <button id="addBox">Add Box</button>
+    <button id="dlt">Remove Box</button>
+    <button id="showImg">Show Image</button>
+    <button id="hideImg">Hide Image</button>
+</div>
+</div>
+
+<div class="contact-box">
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name">
+
+        <input type="email" id="email" placeholder="Email Address">
+
+        <textarea id="message" placeholder="Write Your Message *"></textarea>
+
+        <button type="submit">SUBMIT NOW</button>
+    </form>
+
+    <div id="p1-tag"></div>
+    <div id="p2-tag"></div>
+    <div id="p3-tag"></div>
+</div>
+</div>
+
+<!-- ---------jQuery start-------- -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+$(document).ready(function(){
+
+// ------fadeLoop-----
+function fadeLoop(){
+  $("h2").fadeOut(2000).fadeIn(2000, fadeLoop);
+}fadeLoop();
+
+// ------------addClas------
+  $("#add").click(function(){
+    $(".projectBox").addClass("add");
+  });
+
+  //  ------------removeClass------
+  $("#remove").click(function(){
+    $(".projectBox").removeClass("add toggle");
+  });
+
+  // ------------toggleClass--------
+  $("#toggle").click(function(){
+    $(".projectBox").toggleClass("toggle");
+  });
+
+  // --------------addbox----------
+  $("#addBox").click(function(){ 
+        let maxBox = 12;
+        let currentBox = $(".projectBox .box").length;
+        if(currentBox < maxBox){
+        $(".projectBox").append("<div class='box'></div>");
+        $(".notification").text(""); 
+    } 
+     else {
+        $(".notification").text("❌ Project Box is Full!").fadeIn(200).delay(1000).fadeOut(2000)};
+    
+  });
+
+      // -------deletebox-------  
+$("#dlt").click(function () {
+$(".projectBox .box").last().remove();
+});
+
+
+$("#showImg").click(function(){
+$("#myImage").fadeIn();
+});
+
+  
+$("#hideImg").click(function(){
+$("#myImage").fadeOut();
+});
+
+});
+</script>
+
+<!-- -----------form jQuery start-------- -->
+<script>  
+$(document).ready(function () {
+    $("#contactForm").submit(function (e) {
+        e.preventDefault();
+
+
+    let name = $("#name").val();
+    let email = $("#email").val();
+    let message = $("#message").val();
+    let isValid = true;
+
+if(name ===""){
+        $("#p1-tag").text("Please fill out the name").fadeIn(200).delay(1000) .fadeOut(2000);
+        isValid = false;
+    } 
+    
+if(email ===""){
+        $("#p2-tag").text("Please fill out the email").fadeIn(200).delay(1000) .fadeOut(2000);
+    isValid = false;
+    } 
+    if(message ===""){
+        $("#p3-tag").text("Please write here something").fadeIn(200).delay(1000) .fadeOut(2000);
+    isValid = false;
+    } 
+
+    if (isValid) {
+            alert("Name:\n" + name);
+            alert("Email:\n" + email);
+            alert("Message:\n" + message);
+
+            $("#contactForm")[0].reset();
+        }
+})
+           
+})
+</script>
+
+
+</body>
+</html>
